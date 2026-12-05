@@ -37,6 +37,7 @@ import {
 import { useStore, lineKey, totals } from "@/lib/store";
 import { Photo, ProductPhoto, Modal } from "./ui";
 import Runway from "./Runway";
+import Statement from "./Statement";
 export default function Storefront({ path }: { path: string[] }) {
   const page = path[0] || "home";
   const [overlay, setOverlay] = useState(""),
@@ -73,18 +74,6 @@ export default function Storefront({ path }: { path: string[] }) {
           duration: 1.6,
           ease: "power2.out",
         });
-      gsap.utils
-        .toArray<HTMLElement>(
-          ".section-heading, .category-card, .product-card, .story-copy, .footer-wordmark",
-        )
-        .forEach((el) =>
-          gsap.from(el, {
-            y: 26,
-            opacity: 0,
-            duration: 0.75,
-            scrollTrigger: { trigger: el, start: "top 94%", once: true },
-          }),
-        );
       if (document.querySelector(".campaign"))
         gsap.to(".campaign .photo", {
           yPercent: 12,
@@ -180,6 +169,7 @@ export default function Storefront({ path }: { path: string[] }) {
           <button
             className="icon mobile-menu"
             aria-label="Open menu"
+            aria-expanded={overlay === "menu"}
             onClick={() => setOverlay("menu")}
           >
             <Menu />
@@ -218,88 +208,54 @@ export default function Storefront({ path }: { path: string[] }) {
       <main id="main" onClick={() => menu && setMenu("")}>
         {page === "home" ? (
           <>
-            <section className="hero">
-              <Photo
-                src="/images/hero.webp"
-                alt="FORM campaign: contemporary streetwear against concrete architecture"
-                className="hero-photo"
-                priority
-              />
-              <div className="hero-top">
-                <span>COLLECTION / 2026</span>
-                <span>DESIGNED FOR EVERYDAY EXPRESSION</span>
-              </div>
-              <div className="hero-copy">
+            <section className="hero drop-hero">
+              <div className="drop-copy">
+                <div className="drop-kicker">
+                  <span>FORM. INDEPENDENT EVERYDAY WEAR</span>
+                  <span>DROP 026</span>
+                </div>
                 <h1>
-                  <span>Wear your</span>
-                  <span>identity.</span>
+                  <span>OFF</span>
+                  <span>SCRIPT.</span>
                 </h1>
-                <p>
-                  Contemporary essentials.
+                <div className="drop-caption">
+                  <p>
+                    Loose fits. Loud presence.
+                    <br />
+                    Everyday pieces, worn your way.
+                  </p>
+                  <Link href="/new-arrivals" className="button">
+                    Shop the new drop <ArrowUpRight size={20} />
+                  </Link>
+                </div>
+                <a className="drop-scroll" href="#new-drop">
+                  MEET YOUR NEXT ROTATION <ArrowDown size={18} />
+                </a>
+              </div>
+              <div className="drop-visual">
+                <Photo
+                  src="/images/campaign-v2.webp"
+                  alt="Two streetwear models on concrete steps in bright daylight"
+                  className="hero-photo"
+                  priority
+                />
+                <span className="photo-caption">
+                  COLOMBO ENERGY. EVERYWHERE ATTITUDE.
+                </span>
+                <Link href="/runway" className="hero-sticker">
+                  6 LOOKS.
                   <br />
-                  Made to move through life with you.
-                </p>
-                <Link href="/shop" className="button">
-                  Explore the collection <ArrowUpRight size={18} />
+                  YOUR RULES.
+                  <ArrowUpRight size={28} />
                 </Link>
               </div>
-              <div className="hero-bottom">
-                <a href="#categories">
-                  SCROLL TO EXPLORE <ArrowDown size={15} />
-                </a>
-                <span>
-                  01 <span className="hero-line" /> 03
-                </span>
-                <span>THE NEW EVERYDAY</span>
-              </div>
             </section>
-            <section className="intro-strip">
-              <p>
-                Less noise.
-                <br />
-                More you.
-              </p>
-              <p>
-                Good clothes don’t define you. They give you room to be
-                yourself. Meet a wardrobe for your everyday.
-              </p>
-              <span>FORM. / A NEW PERSPECTIVE</span>
-            </section>
-            <section className="section" id="categories">
+            <section className="section drop-products" id="new-drop">
               <Heading
-                title="Find your direction."
-                label="THE EVERYDAY, RECONSIDERED"
-                link="/shop"
-                action="Explore all"
-              />
-              <div className="category-grid">
-                {[
-                  ["Menswear", "men", "Easy shapes. Strong presence."],
-                  ["Womenswear", "women", "Your style. Your own terms."],
-                  [
-                    "Accessories",
-                    "accessories",
-                    "The details that make it you.",
-                  ],
-                ].map(([title, url, copy]) => (
-                  <Link href={`/${url}`} className="category-card" key={url}>
-                    <Photo src={`/images/${url}.jpg`} alt={title} />
-                    <div>
-                      <h3>{title}</h3>
-                      <ArrowUpRight />
-                    </div>
-                    <p>{copy}</p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-            <Runway quickAdd={quickAdd} />
-            <section className="section">
-              <Heading
-                title="Fresh arrivals."
-                label="JUST LANDED"
+                title="IN THE ROTATION."
+                label="THE LATEST DROP"
                 link="/new-arrivals"
-                action="Shop new in"
+                action="See every piece"
               />
               <div className="product-grid">
                 {[products[15], products[0], products[9], products[12]].map(
@@ -309,73 +265,75 @@ export default function Storefront({ path }: { path: string[] }) {
                 )}
               </div>
             </section>
-            <section className="campaign">
-              <Photo src="/images/hero.webp" alt="The Urban Series campaign" />
-              <div>
-                <span>THE URBAN SERIES / 01</span>
+            <section className="form-statement">
+              <span>GET DRESSED FOR YOURSELF.</span>
+              <Statement />
+              <p>
+                Mix the colours. Change the shape. Wear it on repeat.
+                <br />
+                There’s more than one way to make it yours.
+              </p>
+              <Link href="/runway" className="text-link">
+                Build your look <ArrowUpRight />
+              </Link>
+            </section>
+            <Runway quickAdd={quickAdd} />
+            <section className="category-chapters" id="categories">
+              <div className="chapter-heading">
+                <span>CHOOSE YOUR SIDE</span>
                 <h2>
-                  Made for
+                  ALL
                   <br />
-                  the city.
+                  FORMS.
+                  <br />
+                  WELCOME.
                 </h2>
-                <p>Familiar streets. A different point of view.</p>
-                <Link
-                  href="/collections?collection=The+Urban+Edit"
-                  className="button light"
-                >
-                  Explore the edit <ArrowUpRight size={18} />
+                <Link href="/shop" className="button">
+                  Shop everything <ArrowUpRight size={18} />
                 </Link>
               </div>
-            </section>
-            <section className="section">
-              <Heading
-                title="The essentials."
-                label="ON REPEAT"
-                link="/best-sellers"
-                action="Discover the essentials"
-              />
-              <ProductRail quickAdd={quickAdd} />
-            </section>
-            <section className="story section">
-              <Photo
-                src="/images/men.jpg"
-                alt="Relaxed tailoring and fabric texture"
-              />
-              <div className="story-copy">
-                <span className="eyebrow">CONSIDERED IN EVERY THREAD</span>
-                <h2>
-                  It’s all in
-                  <br />
-                  the details.
-                </h2>
-                <p>
-                  The way it falls. The room to move. The piece you reach for,
-                  again and again.
-                </p>
+              <div className="chapter-list">
                 {[
-                  ["Fabric & texture", "Soft textures, a grounded palette."],
-                  ["Fit & construction", "Relaxed shapes that move with you."],
-                  [
-                    "Everyday comfort",
-                    "An easy foundation for your own style.",
-                  ],
-                ].map(([a, b]) => (
-                  <details key={a}>
-                    <summary>
-                      {a}
-                      <Plus size={16} />
-                    </summary>
-                    <p>
-                      {b} Explore each piece for its sample fit and care notes.
-                    </p>
-                  </details>
+                  ["Men", "men", "Relaxed layers. Heavy rotation."],
+                  ["Women", "women", "Big shapes. Your own proportions."],
+                  ["Accessories", "accessories", "Finish it your way."],
+                ].map(([name, url, copy], i) => (
+                  <Link href={`/${url}`} className="chapter-card" key={url}>
+                    <Photo
+                      src={`/images/${url}.jpg`}
+                      alt={`${name} streetwear collection`}
+                    />
+                    <div>
+                      <span>
+                        0{i + 1} / {copy}
+                      </span>
+                      <h3>
+                        {name}
+                        <ArrowUpRight />
+                      </h3>
+                    </div>
+                  </Link>
                 ))}
-                <Link href="/shop" className="text-link">
-                  Find your everyday <ArrowUpRight size={16} />
+              </div>
+            </section>
+            <section className="campaign campaign-v2">
+              <Photo
+                src="/images/campaign-v2.webp"
+                alt="Streetwear campaign on concrete steps"
+              />
+              <div>
+                <span>THE CITY IS YOUR RUNWAY.</span>
+                <h2>
+                  TAKE IT
+                  <br />
+                  OUTSIDE.
+                </h2>
+                <p>Off-duty layers. On-your-own-terms energy.</p>
+                <Link href="/lookbook" className="button light">
+                  Explore the lookbook <ArrowUpRight size={18} />
                 </Link>
               </div>
             </section>
-            <Lookbook />
             <div className="benefits">
               {[
                 [
@@ -384,19 +342,14 @@ export default function Storefront({ path }: { path: string[] }) {
                   "Explore delivery options",
                   "delivery",
                 ],
-                [
-                  RotateCcw,
-                  "A little flexibility",
-                  "Exchange information",
-                  "returns",
-                ],
+                [RotateCcw, "Find your fit", "Exchange information", "returns"],
                 [
                   ShieldCheck,
-                  "Shop with confidence",
+                  "Try the experience",
                   "Demo checkout, no payments",
                   "faq",
                 ],
-                [Headphones, "Here to help", "Get in touch", "contact"],
+                [Headphones, "Talk to FORM.", "Get in touch", "contact"],
               ].map(([Icon, title, text, url]) => {
                 const I = Icon as typeof Truck;
                 return (
@@ -461,7 +414,11 @@ export default function Storefront({ path }: { path: string[] }) {
         </Modal>
       )}
       {overlay === "bag" && (
-        <Modal title={`Your bag (${count})`} onClose={() => setOverlay("")} drawer>
+        <Modal
+          title={`Your bag (${count})`}
+          onClose={() => setOverlay("")}
+          drawer
+        >
           <Bag onClose={() => setOverlay("")} />
         </Modal>
       )}
@@ -719,14 +676,14 @@ function Shop({
     found = [...found].sort((a, b) => Number(b.isNew) - Number(a.isNew));
   const title = (
     {
-      shop: "Find your everyday.",
+      shop: "THE FULL LINEUP.",
       men: "Menswear.",
       women: "Womenswear.",
       accessories: "The finishing touches.",
       wishlist: "Your saved pieces.",
       "new-arrivals": "Fresh arrivals.",
       "best-sellers": "The essentials.",
-      collections: "A different perspective.",
+      collections: "PICK YOUR EDIT.",
       sale: "The considered edit.",
     } as Record<string, string>
   )[page];
@@ -736,9 +693,9 @@ function Shop({
         <Link href="/">Home</Link> / {page.replaceAll("-", " ")}
       </p>
       <div className="page-intro">
-        <span className="eyebrow">THE FORM. WARDROBE</span>
+        <span className="eyebrow">THE FORM. ROTATION</span>
         <h1>{title}</h1>
-        <p>Considered shapes. Everyday possibilities.</p>
+        <p>Pick your pieces. Make them your own.</p>
       </div>
       <div className="shop-toolbar">
         <button onClick={() => setFilters(!filters)}>
@@ -1178,7 +1135,7 @@ function Lookbook() {
   return (
     <section className="section lookbook">
       <Heading
-        title="Beyond the everyday."
+        title="OUT OF OFFICE."
         label="THE FORM. JOURNAL"
         link="/runway"
         action="Shop the stories"
@@ -1186,11 +1143,11 @@ function Lookbook() {
       <div className="lookbook-grid">
         <Link href="/runway">
           <Photo
-            src="/images/women.jpg"
-            alt="Everyday expression, the womenswear edit"
+            src="/images/campaign-v2.webp"
+            alt="Off-script streetwear campaign in Colombo"
           />
           <div>
-            <h3>In your own rhythm.</h3>
+            <h3>The streets are yours.</h3>
             <span>
               THE EVERYDAY EDIT <ArrowUpRight size={17} />
             </span>
@@ -1215,8 +1172,8 @@ function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div>
-          <h2>Stay in the loop.</h2>
-          <p>New drops. Fresh perspectives. First access.</p>
+          <h2>GET THE NEXT DROP.</h2>
+          <p>The next rotation starts here. Join the list.</p>
         </div>
         <form
           onSubmit={(e) => {
@@ -1224,7 +1181,7 @@ function Footer() {
             setDone(true);
           }}
         >
-          <label className="sr-only" htmlFor="newsletter">
+          <label className="newsletter-label" htmlFor="newsletter">
             Email address
           </label>
           <div>

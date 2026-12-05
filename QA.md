@@ -34,3 +34,10 @@ This is a working frontend concept, not an operational shop. Product prices, var
 The runway adapts the reference with six spring-positioned actors and a mobile diagonal queue. It is not a pixel-identical twelve-actor reconstruction; there is no custom following cursor. Product photography has zoom, not fabricated front/back variants. Some requested production refinements (unique colour photography, full multi-angle galleries, final policy copy, configured social URLs) remain asset/integration work for launch.
 
 Final automated inspection: zero FAIL findings at 1440, 768 and 390px with the reference-driven exceptions above. Remaining warnings cover the requested warm neutral palette, varied type scale, no footage, deliberate horizontal product rail, and the instant-scroll capture limitation. Desktop campaign crop is top-aligned to retain the models' faces.
+
+## Off Script redesign — December 5, 2026
+- Replaced homepage composition and imagery; new global system applied across catalog, product, lookbook, cart, checkout, account and support.
+- TypeScript, production build, lint and four catalog/cart unit tests pass.
+- Browser regression: 360/390/430/768/1024/1440/1920 widths without document overflow; runway arrows/keyboard, size validation, bundle pricing, cart persistence, category filtering, sorting, wishlist, search, demo checkout and reduced motion pass.
+- Visual artifacts (ignored by git): `artifacts/redesign-desktop.png`, `artifacts/redesign-mobile.png`, `artifacts/redesign-product.png`.
+- Design-taste's automated gate also runs, but its editorial house rules are stricter than this commerce brief (product grid, interactive carousel overlap, compact commerce labels and flexible section heights). Its result is documented separately from functional correctness; no automated visual-pass claim is made.

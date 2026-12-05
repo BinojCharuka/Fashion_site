@@ -11,7 +11,7 @@ const fs = require("node:fs");
   const base = "http://localhost:3100";
   await page.goto(base, { waitUntil: "networkidle" });
   await page.screenshot({ path: "artifacts/desktop-final.png" });
-  for (const width of [360, 390, 430, 768, 1024, 1440, 1920]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(100);
     assert.equal(
@@ -108,7 +108,7 @@ const fs = require("node:fs");
   fs.writeFileSync(
     "artifacts/browser-results.json",
     JSON.stringify(
-      { passed: true, widths: [360, 390, 430, 768, 1024, 1440, 1920], errors },
+      { passed: true, widths: [320, 360, 390, 430, 768, 1024, 1440, 1920], errors },
       null,
       2,
     ),

@@ -1,5 +1,5 @@
-# FORM. — Contemporary fashion storefront
-A responsive Next.js App Router / React / TypeScript concept store inspired by the supplied editorial fashion and runway references. Sri Lankan rupee pricing. Frontend-only; no database, authentication service or payment provider.
+# FORM. — Off Script
+A responsive Next.js App Router / React / TypeScript concept store with a cobalt-and-lime streetwear identity, original campaign imagery and interactive styling. Sri Lankan rupee pricing. Frontend-only; no database, authentication service or payment provider.
 
 ## Run
 ```sh
@@ -17,7 +17,7 @@ npm run build
 ```
 
 ## Included
-Editorial homepage, GSAP entrances and scroll-linked imagery, Lenis smooth scrolling, six-look spring runway, mobile diagonal queue, swipe/keyboard/arrows/autoplay controls, product hotspots, full-look size selection and real local 10% bundle calculations. Thirty products, browse/filter/sort, product detail/zoom, debounced search, persistent wishlist/variant bag, stock validation, guest demonstration checkout and session confirmation, demonstration account, support and policy pages. Modal focus is managed by native dialog. Reduced-motion removes spatial animations and autoplay.
+Split campaign homepage, scroll-highlighted statement, sticky category story, GSAP entrances and scroll-linked imagery, Lenis smooth scrolling, six-look spring runway, mobile diagonal queue, swipe/keyboard/arrows/autoplay controls, product hotspots, full-look size selection and real local 10% bundle calculations. Thirty products, browse/filter/sort, product detail/zoom, debounced search, persistent wishlist/variant bag, stock validation, guest demonstration checkout and session confirmation, demonstration account, support and policy pages. Modal focus is managed by native dialog. Reduced-motion removes spatial animations and autoplay.
 
 ## Structure
 - `src/config/brand.ts`: name, announcement, delivery demo configuration.

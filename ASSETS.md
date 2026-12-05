@@ -14,3 +14,8 @@ Final catalog needs unique front/back/detail images for all 30 products, additio
 Generated hero prompt: wide 3:2 luxury streetwear campaign for FORM; two young adult South Asian fashion models, woman left and man right, oversized charcoal and stone layers, monumental pale concrete architecture, models on right half with left negative space for typography, soft overcast light, authentic textures, no text/logos/watermarks. Tool: built-in imagegen.
 
 Category generation prompt: vertical 3:4 luxury fashion editorial, centered full-body model with generous space, soft directional daylight on a warm light-grey seamless studio background, cotton textures, relaxed styling, no text/logos/watermarks. Subject-specific wardrobe is listed in the inventory table. All generated final assets are saved under public/images/.
+
+## Off Script redesign campaign
+`public/images/campaign-v2.webp`: generated with the built-in imagegen tool on December 5, 2026. Original: `/Users/charu/.codex/generated_images/01a246e0-e041-7562-b0e7-3966d21da06c/exec-303100d1-8676-4dfb-a6a7-484fa47929df.png`. Art direction: two adult South Asian streetwear models, low-angle concrete steps, saturated blue sky and cobalt windbreaker. AI campaign illustration; not a claim that the pictured jacket is a stocked product. Compressed locally with Sharp.
+
+`src/vendor/moments/`: unmodified word-highlight module and shared helpers from the installed design-taste frontend skill v2.5.1; React wrapper in `src/components/Statement.tsx`.

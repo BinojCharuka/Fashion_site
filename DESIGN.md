@@ -1,7 +1,18 @@
-# FORM. design system
-Concept: everyday expression, styled as a live fashion editorial. The six looks become a turning showroom. Neutral full-width campaign imagery and oversized type establish the brand; the runway is the signature interaction.
-Direction: pinned-poster (seed 712335432) from design-taste, adapted to the supplied screenshot composition and exact homepage sequence. User references take precedence over skill prohibitions on rules, numbers and product grids. No scroll hijacking.
-Palette: paper #f7f6f2, ink #151515, muted #696963, surface #efeeea, line #dadad5. Helvetica/Arial typography, tight display tracking, fluid sizes. 48px desktop / 20px mobile gutters. Rectangular controls and image-first cards.
-Motion: GSAP entrance and ScrollTrigger parallax, Lenis scrolling, Motion dialogs, critically damped runway spring. Reduced-motion disables autoplay and spatial motion. Native modal dialogs manage focus.
-Copy: Wear your identity. / Find your direction. / Try the look. / Fresh arrivals. / Made for the city. / The essentials. / It's all in the details. / Beyond the everyday. / Stay in the loop.
-All catalog, account, policies and checkout data are demonstrations; no production guarantees, payment collection or authentication.
+# FORM. / Off Script
+
+The December 5 redesign replaces the screenshot-led neutral editorial with an independent streetwear identity. The homepage is rebuilt around a split cobalt campaign, new-drop shopping, a lime type statement, interactive styling, a sticky category story and a city campaign. The previous eleven-section order is removed.
+
+## System
+- Cobalt #263fee, acid lime #d5ff57, near-black #131513, paper #f4f4f0.
+- Impact / Arial Narrow display stack; Arial / Helvetica for shopping UI.
+- Oversized uppercase headings, compact product information, pill actions and square photographic fields.
+- Shared styling covers catalog, product detail, bag, dialogs, checkout, account, lookbook and support routes. `src/app/redesign.css` deliberately layers the new art direction over the existing responsive functional styles.
+
+## Motion
+- GSAP masked-style headline rise and campaign image settle on entry; Lenis smooth wheel scrolling.
+- The supplied design-taste word-highlight module drives the lime statement. Vendor sources remain unmodified, with a React lifecycle wrapper and cleanup.
+- Native sticky category heading stays in view while three collections pass. It becomes ordinary flow on mobile; this adapts the dealt pinned-chapters idea to product browsing without extra scroll distance.
+- Existing Motion runway, swipe, autoplay controls, hotspot dialog and cart interactions remain usable. Reduced-motion disables spatial animation and autoplay.
+
+## Assets and limits
+The new campaign is AI-generated and stored locally in `public/images/campaign-v2.webp`. The existing product images remain demo catalog imagery. Checkout, account and newsletter are still demonstrations, not live payments, authentication or email delivery.
