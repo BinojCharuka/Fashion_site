@@ -1,0 +1,34 @@
+# Verification and implementation notes
+
+Verified on the production Next.js build in local Chrome on 5 December 2026.
+
+## Passed
+- Production build and TypeScript.
+- ESLint with zero errors or warnings.
+- Four regression tests: catalog integrity, complete-look discounts, stock validation/atomic adds, and mixed-size bundle accounting.
+- All 25 tested storefront routes return HTTP 200.
+- No horizontal page overflow at 360, 390, 430, 768, 1024, 1440 and 1920px.
+- Browser shopping flow: runway arrows and keyboard, required bundle sizes, 10% savings, cart persistence after reload, category filters, price sorting, wishlist, debounced search, guest demo checkout and order confirmation.
+- Reduced-motion prevents autoplay. Normal autoplay advances, and simulated mobile touch swipes advance the runway.
+- Mobile outfit hotspots select their matching product; Escape dismisses the dialog. Missing size and unavailable XS are rejected; valid size adds successfully.
+- Full-page desktop and mobile screenshots reviewed. All campaign/category images and runway models are stored locally; assets total approximately 1 MB.
+
+The Node-only cart tests log expected warnings because localStorage is unavailable there. Persistence itself was separately verified in Chrome.
+
+## Visual review
+Direction: pinned-poster, seed 712335432, adapted to the user's explicit screenshot composition, neutral palette and section order. On this page, FORM's six styled outfits become a live fashion editorial. The visitor can rotate, inspect and buy a complete look.
+
+ROUND 3
+Seen in one second: oversized identity headline against a coordinated South Asian fashion campaign.
+Idea: a quiet editorial wardrobe with a moving six-look showroom at its centre.
+Live thing: the runway, product hotspots and complete-look bag interaction.
+Layout words: hero=campaign / categories=triptych / runway=stage / arrivals=grid / collection=full-bleed / essentials=rail / details=split / lookbook=asymmetric / footer=wordmark.
+Self-review: design 7.5, usability 7.5, creativity 7.0, content 6.5; weighted 7.3. Not an external rating.
+Remaining weaknesses: sample catalog images are reused for some extra items; single-angle product sources; the same campaign photograph serves two editorial sections. These are documented replacement slots, not claims of final inventory photography.
+
+The automated design inspector is run with explicit reference-driven exceptions for eyebrow labels, look numbering, thin dividers and small metadata. Its instant-scroll-plus-wheel capture conflicts with Lenis and repeats some category frames; native wheel scrolling was separately verified from 0 to 6000px, and independent full-page screenshots were reviewed. No long scroll pin is implemented. There is no supplied campaign footage; image parallax supplies the moving visual.
+
+## Scope and launch limits
+This is a working frontend concept, not an operational shop. Product prices, variants, availability, delivery charges and policies are sample data. Payments, emails, authentication, inventory services and real orders are intentionally not connected. Account screens are explicit session demonstrations.
+
+The runway adapts the reference with six spring-positioned actors and a mobile diagonal queue. It is not a pixel-identical twelve-actor reconstruction; there is no custom following cursor. Product photography has zoom, not fabricated front/back variants. Some requested production refinements (unique colour photography, full multi-angle galleries, final policy copy, configured social URLs) remain asset/integration work for launch.

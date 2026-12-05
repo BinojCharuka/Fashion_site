@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+.taste-skill
+artifacts
+playwright-report
+test-results
