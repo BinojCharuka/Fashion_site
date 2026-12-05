@@ -919,3 +919,28 @@ h2,
     margin: 0;
   }
 }
+.product-detail > * {
+  min-width: 0;
+}
+.product-description h1 {
+  overflow-wrap: anywhere;
+}
+.lookbook-grid > a {
+  min-width: 0;
+}
+.lookbook-grid h3 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .product-detail,
+  .lookbook-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lookbook-grid > a:nth-child(2) {
+    margin-left: 0;
+  }
+  .lookbook-grid > a:nth-child(2) > .photo {
+    width: 100%;
+  }
+}

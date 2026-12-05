@@ -38,6 +38,9 @@ Final automated inspection: zero FAIL findings at 1440, 768 and 390px with the r
 ## Off Script redesign — December 5, 2026
 - Replaced homepage composition and imagery; new global system applied across catalog, product, lookbook, cart, checkout, account and support.
 - TypeScript, production build, lint and four catalog/cart unit tests pass.
-- Browser regression: 360/390/430/768/1024/1440/1920 widths without document overflow; runway arrows/keyboard, size validation, bundle pricing, cart persistence, category filtering, sorting, wishlist, search, demo checkout and reduced motion pass.
+- Browser regression: 320/360/390/430/768/1024/1440/1920 widths without document overflow; runway arrows/keyboard, size validation, bundle pricing, cart persistence, category filtering, sorting, wishlist, search, demo checkout and reduced motion pass.
 - Visual artifacts (ignored by git): `artifacts/redesign-desktop.png`, `artifacts/redesign-mobile.png`, `artifacts/redesign-product.png`.
 - Design-taste's automated gate also runs, but its editorial house rules are stricter than this commerce brief (product grid, interactive carousel overlap, compact commerce labels and flexible section heights). Its result is documented separately from functional correctness; no automated visual-pass claim is made.
+
+- Extended route audit checked shop, product, lookbook, bag, account, contact, delivery and runway at 320 and 1440px. Corrected narrow product-grid intrinsic sizing and inherited lookbook offsets.
+- **Design gate: OPEN, 47 findings, no waivers.** The checker does not recognize bundled GSAP entrances or bundled word-highlight modules and applies strict single-screen/grid house rules. It also flags keyboard focus, small product-name tap areas and a runway capture state; these are retained in the full audit for follow-up rather than described as a pass. See DESIGN_AUDIT.md.
