@@ -32,3 +32,5 @@ The automated design inspector is run with explicit reference-driven exceptions 
 This is a working frontend concept, not an operational shop. Product prices, variants, availability, delivery charges and policies are sample data. Payments, emails, authentication, inventory services and real orders are intentionally not connected. Account screens are explicit session demonstrations.
 
 The runway adapts the reference with six spring-positioned actors and a mobile diagonal queue. It is not a pixel-identical twelve-actor reconstruction; there is no custom following cursor. Product photography has zoom, not fabricated front/back variants. Some requested production refinements (unique colour photography, full multi-angle galleries, final policy copy, configured social URLs) remain asset/integration work for launch.
+
+Final automated inspection: zero FAIL findings at 1440, 768 and 390px with the reference-driven exceptions above. Remaining warnings cover the requested warm neutral palette, varied type scale, no footage, deliberate horizontal product rail, and the instant-scroll capture limitation. Desktop campaign crop is top-aligned to retain the models' faces.
